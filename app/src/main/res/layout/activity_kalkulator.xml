@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="bottom"
+    android:orientation="vertical"
+    tools:context=".kalkulator">
+
+  <EditText
+      android:id="@+id/etHasil"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_marginRight="16dp"
+      android:ems="10"
+      android:inputType="text"
+      android:text="0"
+      android:textAlignment="textEnd"
+      android:textSize="48sp" />
+
+  <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:orientation="horizontal"
+      android:textAlignment="textEnd">
+
+    <TextView
+        android:id="@+id/etView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginRight="10dp"
+        android:layout_weight="1"
+        android:textAlignment="textEnd"
+        android:textColor="#b0b0b0"
+        android:textSize="24sp" />
+
+  </LinearLayout>
+
+
+  <androidx.constraintlayout.widget.ConstraintLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content">
+
+    <Button
+        android:id="@+id/btnC"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="16dp"
+        android:text="C"
+        android:textSize="35sp"
+        app:cornerRadius="10dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/btnPersen"
+        app:layout_constraintBottom_toTopOf="@id/btn7"/>
+
+    <Button
+        android:id="@+id/btnPersen"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:backgroundTint="#87CEEB"
+        android:layout_marginLeft="8dp"
+        android:text="%"
+        android:textSize="35sp"
+        app:cornerRadius="10dp"
+        app:layout_constraintEnd_toStartOf="@id/btnBagi"
+        app:layout_constraintStart_toEndOf="@id/btnC"
+        app:layout_constraintTop_toTopOf="@id/btnC"/>
+
+    <Button
+        android:id="@+id/btnBagi"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:backgroundTint="#87CEEB"
+        android:layout_marginLeft="8dp"
+        android:text=":"
+        android:textSize="35sp"
+        app:cornerRadius="10dp"
+        app:layout_constraintEnd_toStartOf="@id/btnKali"
+        app:layout_constraintStart_toEndOf="@id/btnPersen"
+        app:layout_constraintTop_toTopOf="@id/btnPersen"/>
+
+
+    <Button
+        android:id="@+id/btnKali"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:backgroundTint="#87CEEB"
+        android:layout_marginLeft="8dp"
+        android:layout_marginRight="16dp"
+        android:text="x"
+        android:textSize="35sp"
+        app:cornerRadius="10dp"
+        app:layout_constraintStart_toEndOf="@id/btnBagi"
+        app:layout_constraintTop_toTopOf="@id/btnBagi"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <Button
+        android:id="@+id/btn7"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:backgroundTint="#4169E1"
+        android:layout_marginLeft="16dp"
+        android:text="7"
+        android:textColor="#0F0F0F"
+        android:textSize="35sp"
+        app:cornerRadius="10dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/btn8"
+        app:layout_constraintBottom_toTopOf="@id/btn4"/>
+
+    <Button
+        android:id="@+id/btn8"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:backgroundTint="#4169E1"
+        android:layout_marginLeft="8dp"
+        android:text="8"
+        android:textColor="#0F0F0F"
+        android:textSize="35sp"
+        app:cornerRadius="10dp"
+        app:layout_constraintBottom_toBottomOf="@id/btn7"
+        app:layout_constraintStart_toEndOf="@id/btn7"
+        app:layout_constraintEnd_toStartOf="@id/btn9"/>
+
+    <Button
+        android:id="@+id/btn9"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:backgroundTint="#4169E1"
+        android:layout_marginLeft="8dp"
+        android:text="9"
+        android:textColor="#0F0F0F"
+        android:textSize="35sp"
+        app:cornerRadius="10dp"
+        app:layout_constraintBottom_toBottomOf="@id/btn8"
+        app:layout_constraintStart_toEndOf="@id/btn8"
+        app:layout_constraintEnd_toStartOf="@id/btnKurang"/>
+
+    <Button
+        android:id="@+id/btnKurang"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:backgroundTint="#87CEEB"
+        android:layout_marginLeft="8dp"
+        android:layout_marginRight="16dp"
+        android:text="-"
+        android:textSize="35sp"
+        app:cornerRadius="10dp"
+        app:layout_constraintBottom_toBottomOf="@id/btn9"
+        app:layout_constraintStart_toEndOf="@id/btn9"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <Button
+        android:id="@+id/btn4"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:backgroundTint="#4169E1"
+        android:layout_marginLeft="16dp"
+        android:text="4"
+        android:textColor="#0F0F0F"
+        android:textSize="35sp"
+        app:cornerRadius="10dp"
+        app:layout_constraintBottom_toTopOf="@id/btn1"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/btn5"/>
+
+    <Button
+        android:id="@+id/btn5"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:backgroundTint="#4169E1"
+        android:layout_marginLeft="8dp"
+        android:text="5"
+        android:textColor="#0F0F0F"
+        android:textSize="35sp"
+        app:cornerRadius="10dp"
+        app:layout_constraintBottom_toBottomOf="@id/btn4"
+        app:layout_constraintStart_toEndOf="@id/btn4"
+        app:layout_constraintEnd_toStartOf="@id/btn6"/>
+
+    <Button
+        android:id="@+id/btn6"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="8dp"
+        android:backgroundTint="#4169E1"
+        android:text="6"
+        android:textColor="#0F0F0F"
+        android:textSize="35sp"
+        app:cornerRadius="10dp"
+        app:layout_constraintBottom_toBottomOf="@id/btn4"
+        app:layout_constraintStart_toEndOf="@id/btn5"
+        app:layout_constraintEnd_toStartOf="@id/btnTambah" />
+
+    <Button
+        android:id="@+id/btnTambah"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="8dp"
+        android:layout_marginRight="16dp"
+        android:backgroundTint="#87CEEB"
+        android:text="+"
+        android:textSize="35sp"
+        app:cornerRadius="10dp"
+        app:layout_constraintBottom_toBottomOf="@id/btn6"
+        app:layout_constraintStart_toEndOf="@id/btn6"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <Button
+        android:id="@+id/btn00"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:backgroundTint="#87CEEB"
+        android:text="00"
+        android:textColor="#0F0F0F"
+        android:textSize="35sp"
+        app:cornerRadius="10dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        android:layout_marginBottom="16dp"
+        android:layout_marginStart="16dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/btn0"/>
+
+    <Button
+        android:id="@+id/btn0"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:backgroundTint="#4169E1"
+        android:layout_marginLeft="8dp"
+        android:text="0"
+        android:textColor="#0F0F0F"
+        android:textSize="35sp"
+        app:cornerRadius="10dp"
+        app:layout_constraintBottom_toBottomOf="@id/btn00"
+        app:layout_constraintStart_toEndOf="@id/btn00"
+        app:layout_constraintEnd_toStartOf="@id/btnTitik"/>
+
+    <Button
+        android:id="@+id/btnTitik"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:backgroundTint="#87CEEB"
+        android:layout_marginRight="8dp"
+        android:layout_marginLeft="8dp"
+        android:text="."
+        android:textSize="35sp"
+        app:cornerRadius="10dp"
+        app:layout_constraintBottom_toBottomOf="@id/btn00"
+        app:layout_constraintStart_toEndOf="@id/btn0"
+        app:layout_constraintEnd_toStartOf="@id/buttonSamaDgn" />
+
+    <Button
+        android:id="@+id/btn1"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="16dp"
+        android:backgroundTint="#4169E1"
+        android:text="1"
+        android:textColor="#0F0F0F"
+        android:textSize="35sp"
+        app:cornerRadius="10dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/btn00"
+        app:layout_constraintEnd_toStartOf="@id/btn2"/>
+
+    <Button
+        android:id="@+id/btn2"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="8dp"
+        android:backgroundTint="#4169E1"
+        android:text="2"
+        android:textColor="#0F0F0F"
+        android:textSize="35sp"
+        app:cornerRadius="10dp"
+        app:layout_constraintBottom_toBottomOf="@id/btn1"
+        app:layout_constraintStart_toEndOf="@id/btn1"
+        app:layout_constraintEnd_toStartOf="@id/btn3" />
+
+    <Button
+        android:id="@+id/btn3"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="8dp"
+        android:backgroundTint="#4169E1"
+        android:text="3"
+        android:textColor="#0F0F0F"
+        android:textSize="35sp"
+        app:cornerRadius="10dp"
+        app:layout_constraintBottom_toBottomOf="@id/btn1"
+        app:layout_constraintStart_toEndOf="@id/btn2"
+        app:layout_constraintEnd_toStartOf="@id/buttonSamaDgn" />
+
+    <Button
+        android:id="@+id/buttonSamaDgn"
+        android:layout_width="0dp"
+        android:layout_height="133dp"
+        android:layout_marginRight="16dp"
+        android:layout_marginLeft="8dp"
+        android:text="="
+        android:textSize="35sp"
+        app:cornerRadius="10dp"
+        app:layout_constraintBottom_toBottomOf="@id/btnTitik"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/btn3" />
+
+  </androidx.constraintlayout.widget.ConstraintLayout>
+
+</LinearLayout>

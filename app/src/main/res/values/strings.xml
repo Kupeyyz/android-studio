@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Aplikasi</string>
+
+    <!-- Form Strings -->
+    <string name="form_pendaftaran">Form Pendaftaran</string>
+    <string name="nama_lengkap">Nama Lengkap</string>
+    <string name="masukkan_nama_lengkap">Masukkan nama lengkap</string>
+    <string name="alamat">Alamat</string>
+    <string name="masukkan_alamat">Masukkan alamat</string>
+    <string name="nomor_hp">Nomor HP</string>
+    <string name="masukkan_nomor_hp">Masukkan nomor HP</string>
+    <string name="agama">Agama</string>
+    <string name="jenis_kelamin">Jenis Kelamin</string>
+    <string name="laki_laki">Laki-laki</string>
+    <string name="perempuan">Perempuan</string>
+    <string name="hobi">Hobi</string>
+    <string name="membaca">Membaca</string>
+    <string name="makan">Makan</string>
+    <string name="tidur">Tidur</string>
+    <string name="olahraga">Olahraga</string>
+    <string name="simpan">Simpan</string>
+
+    <!-- Array Agama -->
+    <string-array name="agama_list">
+        <item>Pilih Agama</item>
+        <item>Islam</item>
+        <item>Kristen</item>
+        <item>Katolik</item>
+        <item>Hindu</item>
+        <item>Buddha</item>
+        <item>Konghucu</item>
+    </string-array>
+</resources>
