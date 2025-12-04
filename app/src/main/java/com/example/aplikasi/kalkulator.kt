@@ -6,6 +6,7 @@ import android.widget.EditText
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import java.util.*
 
 class kalkulator : AppCompatActivity() {
 
@@ -32,26 +33,18 @@ class kalkulator : AppCompatActivity() {
     private lateinit var btn0: Button
     private lateinit var btnTitik: Button
 
+    private var expression = ""
     private var currentNumber = ""
-    private var operation = ""
-    private var firstNumber = 0.0
-    private var isNewOperation = true
+    private var isNewCalculation = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_kalkulator)
 
-        // Inisialisasi views
         initViews()
-
-        // Setup number buttons
         setupNumberButtons()
-
-        // Setup operation buttons
         setupOperationButtons()
-
-        // Setup special buttons
         setupSpecialButtons()
     }
 
@@ -79,16 +72,19 @@ class kalkulator : AppCompatActivity() {
         btnPersen = findViewById(R.id.btnPersen)
         btnSamaDgn = findViewById(R.id.buttonSamaDgn)
         btnC = findViewById(R.id.btnC)
+        btnHapus = findViewById(R.id.btnHapus)
     }
 
     private fun setupNumberButtons() {
         val numberClickListener = { number: String ->
-            if (isNewOperation) {
+            if (isNewCalculation) {
+                expression = ""
                 currentNumber = ""
-                isNewOperation = false
+                isNewCalculation = false
             }
+
             currentNumber += number
-            etHasil.setText(currentNumber)
+            updateDisplay()
         }
 
         btn0.setOnClickListener { numberClickListener("0") }
@@ -104,13 +100,19 @@ class kalkulator : AppCompatActivity() {
         btn00.setOnClickListener { numberClickListener("00") }
 
         btnTitik.setOnClickListener {
-            if (isNewOperation) {
+            if (isNewCalculation) {
+                expression = ""
                 currentNumber = "0"
-                isNewOperation = false
+                isNewCalculation = false
             }
+
+            if (currentNumber.isEmpty()) {
+                currentNumber = "0"
+            }
+
             if (!currentNumber.contains(".")) {
                 currentNumber += "."
-                etHasil.setText(currentNumber)
+                updateDisplay()
             }
         }
     }
@@ -118,14 +120,20 @@ class kalkulator : AppCompatActivity() {
     private fun setupOperationButtons() {
         val operationClickListener = { op: String ->
             if (currentNumber.isNotEmpty()) {
-                if (operation.isNotEmpty() && !isNewOperation) {
-                    calculateResult()
-                }
-                firstNumber = currentNumber.toDoubleOrNull() ?: 0.0
-                operation = op
-                etView.text = "${formatNumber(firstNumber)} $operation"
-                isNewOperation = true
+                expression += currentNumber
+                currentNumber = ""
             }
+
+            if (expression.isNotEmpty()) {
+                // Ganti operator terakhir jika user menekan operator berturut-turut
+                if (expression.last() in listOf('+', '-', '×', '÷')) {
+                    expression = expression.dropLast(1)
+                }
+                expression += op
+                updateDisplay()
+            }
+
+            isNewCalculation = false
         }
 
         btnTambah.setOnClickListener { operationClickListener("+") }
@@ -144,44 +152,129 @@ class kalkulator : AppCompatActivity() {
                 val value = currentNumber.toDoubleOrNull() ?: 0.0
                 val result = value / 100
                 currentNumber = result.toString()
-                etHasil.setText(formatNumber(result))
-                isNewOperation = true
+                updateDisplay()
             }
         }
 
         btnC.setOnClickListener {
+            expression = ""
             currentNumber = ""
-            operation = ""
-            firstNumber = 0.0
-            isNewOperation = true
+            isNewCalculation = false
             etHasil.setText("0")
             etView.text = ""
         }
+
+        btnHapus.setOnClickListener {
+            if (isNewCalculation) {
+                expression = ""
+                currentNumber = ""
+                isNewCalculation = false
+            }
+
+            if (currentNumber.isNotEmpty()) {
+                // Hapus karakter terakhir dari currentNumber
+                currentNumber = currentNumber.dropLast(1)
+            } else if (expression.isNotEmpty()) {
+                // Hapus karakter terakhir dari expression
+                expression = expression.dropLast(1)
+            }
+
+            updateDisplay()
+
+            // Jika semuanya kosong, tampilkan 0
+            if (expression.isEmpty() && currentNumber.isEmpty()) {
+                etHasil.setText("0")
+            }
+        }
+    }
+
+    private fun updateDisplay() {
+        val displayText = expression + currentNumber
+        etHasil.setText(displayText.ifEmpty { "0" })
     }
 
     private fun calculateResult() {
-        if (operation.isNotEmpty() && currentNumber.isNotEmpty()) {
-            val secondNumber = currentNumber.toDoubleOrNull() ?: 0.0
-            val result = when (operation) {
-                "+" -> firstNumber + secondNumber
-                "-" -> firstNumber - secondNumber
-                "×" -> firstNumber * secondNumber
-                "÷" -> {
-                    if (secondNumber != 0.0) {
-                        firstNumber / secondNumber
-                    } else {
-                        etView.text = "Error: Tidak bisa dibagi 0"
-                        return
-                    }
-                }
-                else -> secondNumber
+        try {
+            if (currentNumber.isNotEmpty()) {
+                expression += currentNumber
             }
 
-            etView.text = "${formatNumber(firstNumber)} $operation ${formatNumber(secondNumber)} ="
+            if (expression.isEmpty()) return
+
+            // Evaluasi ekspresi matematika
+            val result = evaluateExpression(expression)
+
+            etView.text = "$expression ="
             etHasil.setText(formatNumber(result))
-            currentNumber = result.toString()
-            operation = ""
-            isNewOperation = true
+
+            // Set untuk kalkulasi berikutnya
+            expression = result.toString()
+            currentNumber = ""
+            isNewCalculation = true
+
+        } catch (e: Exception) {
+            etView.text = "Error"
+            etHasil.setText("0")
+            expression = ""
+            currentNumber = ""
+        }
+    }
+
+    private fun evaluateExpression(expr: String): Double {
+        // Konversi simbol ke operator standar
+        var expression = expr.replace("×", "*").replace("÷", "/")
+
+        // Stack untuk angka dan operator
+        val numbers = Stack<Double>()
+        val operators = Stack<Char>()
+
+        var i = 0
+        while (i < expression.length) {
+            val char = expression[i]
+
+            when {
+                char.isDigit() || char == '.' -> {
+                    var num = ""
+                    while (i < expression.length && (expression[i].isDigit() || expression[i] == '.')) {
+                        num += expression[i]
+                        i++
+                    }
+                    numbers.push(num.toDouble())
+                    i--
+                }
+                char in listOf('+', '-', '*', '/') -> {
+                    while (operators.isNotEmpty() && hasPrecedence(char, operators.peek())) {
+                        numbers.push(applyOperation(operators.pop(), numbers.pop(), numbers.pop()))
+                    }
+                    operators.push(char)
+                }
+            }
+            i++
+        }
+
+        while (operators.isNotEmpty()) {
+            numbers.push(applyOperation(operators.pop(), numbers.pop(), numbers.pop()))
+        }
+
+        return numbers.pop()
+    }
+
+    private fun hasPrecedence(op1: Char, op2: Char): Boolean {
+        if (op2 == '(' || op2 == ')') return false
+        if ((op1 == '*' || op1 == '/') && (op2 == '+' || op2 == '-')) return false
+        return true
+    }
+
+    private fun applyOperation(operator: Char, b: Double, a: Double): Double {
+        return when (operator) {
+            '+' -> a + b
+            '-' -> a - b
+            '*' -> a * b
+            '/' -> {
+                if (b == 0.0) throw ArithmeticException("Tidak bisa dibagi 0")
+                a / b
+            }
+            else -> 0.0
         }
     }
 
@@ -189,7 +282,7 @@ class kalkulator : AppCompatActivity() {
         return if (number % 1.0 == 0.0) {
             number.toInt().toString()
         } else {
-            number.toString()
+            String.format("%.8f", number).trimEnd('0').trimEnd('.')
         }
     }
 }
