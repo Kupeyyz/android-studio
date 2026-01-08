@@ -20,7 +20,7 @@
          <TextView
              android:layout_width="match_parent"
              android:layout_height="wrap_content"
-             android:text="Konversi Suhu"
+             android:text="@string/konversi_suhu"
              android:textSize="24sp"
              android:textStyle="bold"
              android:gravity="center"
@@ -44,7 +44,7 @@
                <TextView
                    android:layout_width="wrap_content"
                    android:layout_height="wrap_content"
-                   android:text="Dari"
+                   android:text="@string/dari"
                    android:textStyle="bold"
                    android:textSize="24sp"
                    android:layout_marginBottom="8dp"/>
@@ -60,7 +60,7 @@
                       android:layout_centerVertical="true"
                       android:layout_toStartOf="@id/spinner1"
                       android:layout_marginEnd="12dp"
-                      android:hint="Masukkan nilai"
+                      android:hint="@string/masukkan_nilai"
                       android:textSize="24sp"
                       android:inputType="numberDecimal|numberSigned"
                       android:padding="8dp"/>
@@ -98,7 +98,7 @@
                <TextView
                    android:layout_width="wrap_content"
                    android:layout_height="wrap_content"
-                   android:text="Ke"
+                   android:text="@string/ke"
                    android:textStyle="bold"
                    android:textSize="24sp"
                    android:layout_marginBottom="8dp"/>
@@ -114,7 +114,7 @@
                       android:layout_centerVertical="true"
                       android:layout_toStartOf="@id/spinner2"
                       android:layout_marginEnd="12dp"
-                      android:hint="Hasil"
+                      android:hint="@string/hasil"
                       android:textSize="24sp"
                       android:inputType="numberDecimal|numberSigned"
                       android:padding="8dp"
@@ -141,7 +141,7 @@
              android:layout_width="match_parent"
              android:layout_height="56dp"
              android:layout_margin="16dp"
-             android:text="HITUNG"
+             android:text="@string/hitung"
              app:cardCornerRadius="10dp"
              android:textSize="16sp"
              android:textStyle="bold"
@@ -160,7 +160,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
                 android:layout_marginBottom="8dp"
-                android:text="Perhitungan"
+                android:text="@string/perhitungan"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
@@ -181,7 +181,7 @@
                       android:id="@+id/label_formula"
                       android:layout_width="wrap_content"
                       android:layout_height="wrap_content"
-                      android:text="Rumus:"
+                      android:text="@string/rumus"
                       android:textSize="14sp"
                       android:textStyle="bold"
                       android:textColor="#E65100"

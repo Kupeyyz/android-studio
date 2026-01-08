@@ -15,7 +15,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Hasil Pendaftaran"
+            android:text="@string/formulir_pendaftarann"
             android:textSize="30sp"
             android:textStyle="bold"
             android:layout_gravity="center"
@@ -32,8 +32,9 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Nama Lengkap"
-                android:textSize="14sp"
+                android:text="@string/nama_lengkappp"
+                android:textStyle="bold"
+                android:textSize="16sp"
                 android:layout_marginBottom="4dp"/>
 
             <TextView
@@ -41,15 +42,16 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="-"
-                android:textSize="16sp"
+                android:textSize="14sp"
                 android:textStyle="bold"
                 android:layout_marginBottom="16dp"/>
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Alamat"
-                android:textSize="14sp"
+                android:text="@string/alamattt"
+                android:textSize="16sp"
+                android:textStyle="bold"
                 android:layout_marginBottom="4dp"/>
 
             <TextView
@@ -57,15 +59,16 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="-"
-                android:textSize="16sp"
+                android:textSize="14sp"
                 android:textStyle="bold"
                 android:layout_marginBottom="16dp"/>
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Nomor HP"
-                android:textSize="14sp"
+                android:text="@string/nomor_hppp"
+                android:textStyle="bold"
+                android:textSize="16sp"
                 android:layout_marginBottom="4dp"/>
 
             <TextView
@@ -73,15 +76,16 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="-"
-                android:textSize="16sp"
+                android:textSize="14sp"
                 android:textStyle="bold"
                 android:layout_marginBottom="16dp"/>
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Agama"
-                android:textSize="14sp"
+                android:text="@string/agamaaa"
+                android:textStyle="bold"
+                android:textSize="16sp"
                 android:layout_marginBottom="4dp"/>
 
             <TextView
@@ -89,15 +93,16 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="-"
-                android:textSize="16sp"
+                android:textSize="14sp"
                 android:textStyle="bold"
                 android:layout_marginBottom="16dp"/>
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Jenis Kelamin"
-                android:textSize="14sp"
+                android:text="@string/jenis_kelaminnn"
+                android:textStyle="bold"
+                android:textSize="16sp"
                 android:layout_marginBottom="4dp"/>
 
             <TextView
@@ -105,15 +110,16 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="-"
-                android:textSize="16sp"
+                android:textSize="14sp"
                 android:textStyle="bold"
                 android:layout_marginBottom="16dp"/>
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Hobi"
-                android:textSize="14sp"
+                android:text="@string/hobiii"
+                android:textSize="16sp"
+                android:textStyle="bold"
                 android:layout_marginBottom="4dp"/>
 
             <TextView
@@ -121,7 +127,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="-"
-                android:textSize="16sp"
+                android:textSize="14sp"
                 android:textStyle="bold"/>
 
         </LinearLayout>
@@ -130,7 +136,7 @@
             android:id="@+id/btnKembali"
             android:layout_width="match_parent"
             android:layout_height="56dp"
-            android:text="Kembali ke Form"
+            android:text="@string/kembalii"
             android:textSize="18sp"
             android:textStyle="bold" />
 

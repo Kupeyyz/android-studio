@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Aplikasi</string>
-
-    <!-- Form Strings -->
     <string name="form_pendaftaran">Form Pendaftaran</string>
     <string name="nama_lengkap">Nama Lengkap</string>
     <string name="masukkan_nama_lengkap">Masukkan nama lengkap</string>
@@ -20,8 +18,94 @@
     <string name="tidur">Tidur</string>
     <string name="olahraga">Olahraga</string>
     <string name="simpan">Simpan</string>
-
-    <!-- Array Agama -->
+    <string name="formulir_pendaftaran">Formulir Pendaftaran</string>
+    <string name="masukkan_nama_lengkapp">Masukkan nama lengkap</string>
+    <string name="masukkan_alamatt">Masukkan alamat</string>
+    <string name="nomor_hpp">Nomor hp</string>
+    <string name="masukkan_nomor_hpp">Masukkan nomor hp</string>
+    <string name="agamaa">Agama</string>
+    <string name="jenis_kelaminn">Jenis kelamin</string>
+    <string name="laki_lakii">Laki laki</string>
+    <string name="perempuann">Perempuan</string>
+    <string name="hobii">Hobi</string>
+    <string name="membacaa">Membaca</string>
+    <string name="makann">Makan</string>
+    <string name="tidurr">Tidur</string>
+    <string name="olahragaa">Olahraga</string>
+    <string name="simpann">Simpan</string>
+    <string name="nama_lengkapp">Nama Lengkap</string>
+    <string name="alamatt">Alamat</string>
+    <string name="formulir_pendaftarann">Formulir Pendaftaran</string>
+    <string name="nama_lengkappp">Nama Lengkap</string>
+    <string name="alamattt">Alamat</string>
+    <string name="nomor_hppp">Nomor HP</string>
+    <string name="agamaaa">Agama</string>
+    <string name="jenis_kelaminnn">Jenis Kelamin</string>
+    <string name="hobiii">Hobi</string>
+    <string name="kembalii">Kembali</string>
+    <string name="nama1">Nama</string>
+    <string name="email">Email</string>
+    <string name="tanggal_lahir">Tanggal Lahir</string>
+    <string name="nomor_telepon1">Nomor Telepon</string>
+    <string name="nama2">Nama</string>
+    <string name="email2">Email</string>
+    <string name="tanggal_lahir2">Tanggal Lahir</string>
+    <string name="nomor_telepon2">Nomor Telepon</string>
+    <string name="menu_utama">Menu Utama</string>
+    <string name="profil">Profil</string>
+    <string name="kalkulator">Kalkulator</string>
+    <string name="konversi">Konversi</string>
+    <string name="formulir">Formulir</string>
+    <string name="makan1">Makan</string>
+    <string name="keluar">Keluar</string>
+    <string name="menu_lain">Menu Lain</string>
+    <string name="menu_tambahan">Menu Tambahan</string>
+    <string name="menu_utama2">Menu Utama</string>
+    <string name="profil2">Profil</string>
+    <string name="konversi2">Konversi</string>
+    <string name="menu_lain2">Menu Lain</string>
+    <string name="kalkulator2">Kalkulator</string>
+    <string name="formulir2">Formulir</string>
+    <string name="makan2">Makan</string>
+    <string name="keluar2">Keluar</string>
+    <string name="konversi_suhu">Konversi Suhu</string>
+    <string name="dari">Dari</string>
+    <string name="ke">Ke</string>
+    <string name="masukkan_nilai">Masukkan nilai</string>
+    <string name="hasil">Hasil</string>
+    <string name="hitung">HITUNG</string>
+    <string name="perhitungan">Perhitungan</string>
+    <string name="rumus">Rumus:</string>
+    <string name="nota_pembelian">NOTA PEMBELIAN</string>
+    <string name="nama">Nama</string>
+    <string name="tanggal">Tanggal</string>
+    <string name="detail_pesanan">DETAIL PESANAN</string>
+    <string name="total_bayar">TOTAL BAYAR</string>
+    <string name="formulir_transaksi">Formulir Transaksi</string>
+    <string name="makanan">MAKANAN</string>
+    <string name="soto_rp_8_000">Soto (Rp 8.000)</string>
+    <string name="timlo_rp_10_000">Timlo (Rp 10.000)</string>
+    <string name="nasi_ayam_rp_12_000">Nasi Ayam (Rp 12.000)</string>
+    <string name="indomie_rp_10_000">Indomie (Rp 10.000)</string>
+    <string name="minuman">MINUMAN</string>
+    <string name="es_teh_rp_3_000">Es Teh (Rp 3.000)</string>
+    <string name="es_jeruk_rp_4_000">Es Jeruk (Rp 4.000)</string>
+    <string name="nutrisari_rp_3_000">Nutrisari (Rp 3.000)</string>
+    <string name="kopi_rp_5_000">Kopi (Rp 5.000)</string>
+    <string name="nama_pelanggan">Nama Pelanggan</string>
+    <string name="masukkan_nama_pelanggan">Masukkan nama pelanggan</string>
+    <string name="jml1">Jml</string>
+    <string name="jml2">Jml</string>
+    <string name="jml3">Jml</string>
+    <string name="jml">Jml</string>
+    <string name="jml5">Jml</string>
+    <string name="jml6">Jml</string>
+    <string name="jml7">Jml</string>
+    <string name="jml8">Jml</string>
+    <string name="exit_title">Konfirmasi Keluar</string>
+    <string name="exit_message">Apakah Anda yakin ingin keluar dari aplikasi?</string>
+    <string name="yes">Ya</string>
+    <string name="no">Tidak</string>
     <string-array name="agama_list">
         <item>Pilih Agama</item>
         <item>Islam</item>

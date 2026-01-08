@@ -1,15 +1,19 @@
 package com.example.aplikasi
 
+import android.content.Context
 import android.content.Intent
+import android.widget.TextView
+import android.content.SharedPreferences
+import android.content.res.Configuration
 import android.os.Bundle
-import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.widget.SwitchCompat
 import androidx.cardview.widget.CardView
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-
+import java.util.Locale
 class CardActivity : AppCompatActivity() {
 
     // Variabel untuk setiap CardView
@@ -20,14 +24,28 @@ class CardActivity : AppCompatActivity() {
     lateinit var FoodCard: CardView
     lateinit var exitCard: CardView
 
+    private lateinit var sharedPreferences: SharedPreferences
+    private lateinit var languageSwitch: SwitchCompat
+    private lateinit var tvLanguageCode: TextView
+    private lateinit var tvLanguageCode2: TextView
+
+    companion object {
+        private const val PREFS_NAME = "LanguagePrefs"
+        private const val KEY_LANGUAGE = "language"
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
+        sharedPreferences = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        val savedLanguage = sharedPreferences.getString(KEY_LANGUAGE, "id") ?: "id"
+        setLocale(savedLanguage)
+
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_card)
 
         // Inisialisasi view
         init()
-
+        setupLanguageSwitch()
 
         // Event klik
         ProfileCard.setOnClickListener {
@@ -62,20 +80,52 @@ class CardActivity : AppCompatActivity() {
         }
     }
 
+    private fun setupLanguageSwitch() {
+        languageSwitch = findViewById(R.id.languageSwitch)
+        tvLanguageCode = findViewById(R.id.tvLanguageCode)
+        tvLanguageCode2 = findViewById(R.id.tvLanguageCode2)
+
+        // Set initial state berdasarkan bahasa yang tersimpan
+        val currentLanguage = sharedPreferences.getString(KEY_LANGUAGE, "id") ?: "id"
+        val isEnglish = currentLanguage == "en"
+        languageSwitch.isChecked = isEnglish
+        tvLanguageCode.text = if (isEnglish) "EN" else "ID"
+
+
+        languageSwitch.setOnCheckedChangeListener { _, isChecked ->
+            val newLanguage = if (isChecked) "en" else "id"
+            tvLanguageCode.text = if (isChecked) "EN" else "ID"
+
+            sharedPreferences.edit()
+                .putString(KEY_LANGUAGE, newLanguage)
+                .apply()
+
+            setLocale(newLanguage)
+
+            recreate()
+        }
+    }
+
+    private fun setLocale(languageCode: String) {
+        val locale = Locale(languageCode)
+        Locale.setDefault(locale)
+
+        val resources = resources
+        val config = Configuration(resources.configuration)
+        config.setLocale(locale)
+
+        resources.updateConfiguration(config, resources.displayMetrics)
+    }
+
     // dialog konfirmasi keluar
+// Di dalam class CardActivity : AppCompatActivity()
+
     private fun showExitDialog() {
         AlertDialog.Builder(this)
-            .setTitle("Konfirmasi Keluar")
-            .setMessage("Apakah Anda yakin ingin keluar dari aplikasi?")
-            .setPositiveButton("Ya") { dialog, _ ->
-                // Tutup aplikasi
-                finishAffinity() // Menutup semua activity
-                // atau gunakan finish() jika hanya ingin menutup activity ini
-            }
-            .setNegativeButton("Tidak") { dialog, _ ->
-                dialog.dismiss()
-            }
-            .setCancelable(false) // Tidak bisa ditutup dengan tap di luar dialog
+            .setTitle(getString(R.string.exit_title)) // Jangan tulis manual "Konfirmasi Keluar"
+            .setMessage(getString(R.string.exit_message))
+            .setPositiveButton(getString(R.string.yes)) { _, _ -> finishAffinity() }
+            .setNegativeButton(getString(R.string.no)) { d, _ -> d.dismiss() }
             .show()
     }
 

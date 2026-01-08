@@ -12,7 +12,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center"
-        android:text="NOTA PEMBELIAN"
+        android:text="@string/nota_pembelian"
         android:textSize="24sp"
         android:textStyle="bold"
         android:layout_marginTop="20dp"
@@ -32,7 +32,7 @@
         <TextView
             android:layout_width="100dp"
             android:layout_height="wrap_content"
-            android:text="Nama"
+            android:text="@string/nama"
             android:textSize="14sp" />
 
         <TextView
@@ -58,7 +58,7 @@
         <TextView
             android:layout_width="100dp"
             android:layout_height="wrap_content"
-            android:text="Tanggal"
+            android:text="@string/tanggal"
             android:textSize="14sp" />
 
         <TextView
@@ -94,7 +94,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="DETAIL PESANAN"
+                android:text="@string/detail_pesanan"
                 android:textSize="16sp"
                 android:textStyle="bold"
                 android:layout_marginBottom="12dp" />
@@ -126,7 +126,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="TOTAL BAYAR"
+            android:text="@string/total_bayar"
             android:textSize="18sp"
             android:textStyle="bold" />
 

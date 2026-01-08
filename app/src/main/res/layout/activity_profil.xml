@@ -98,7 +98,7 @@
                     android:layout_marginStart="20dp"
                     android:layout_marginTop="15dp"
                     android:layout_toRightOf="@id/ivNama"
-                    android:text="Nama"
+                    android:text="@string/nama2"
                     android:textSize="20sp"
                     android:textStyle="bold" />
 
@@ -147,7 +147,7 @@
                     android:layout_marginStart="20dp"
                     android:layout_marginTop="15dp"
                     android:layout_toRightOf="@id/ivEmail"
-                    android:text="Email"
+                    android:text="@string/email2"
                     android:textSize="20sp"
                     android:textStyle="bold" />
 
@@ -197,7 +197,7 @@
                     android:layout_marginStart="20dp"
                     android:layout_marginTop="15dp"
                     android:layout_toRightOf="@id/ivBirth"
-                    android:text="Tanggal Lahir"
+                    android:text="@string/tanggal_lahir2"
                     android:textSize="20sp"
                     android:textStyle="bold" />
 
@@ -247,7 +247,7 @@
                     android:layout_marginStart="20dp"
                     android:layout_marginTop="15dp"
                     android:layout_toRightOf="@id/ivPhone"
-                    android:text="Nomor Telepon"
+                    android:text="@string/nomor_telepon2"
                     android:textSize="20sp"
                     android:textStyle="bold" />
 
